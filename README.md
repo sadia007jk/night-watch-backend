@@ -69,26 +69,22 @@ The API entry point is `app/main.py`. It creates the FastAPI application, loads 
 
 ## Repository Structure
 
-```text
+``````text
 night-watch-backend/
-├── app/
-│   ├── main.py
-│   ├── core/
-│   │   ├── config.py
-│   │   └── exceptions.py
-│   ├── engine/
-│   │   ├── facts.py
-│   │   ├── features.py
-│   │   ├── evaluator.py
-│   │   └── decision_engine.py
-│   └── integration/
-│       ├── interfaces.py
-│       └── decision_service.py
-├── tests/
-├── compiler.py
-├── pytest.ini
-└── requirements.txt
-```
+├── app/                  # FastAPI application
+│   ├── main.py           # Entry point, HTTP endpoints, sequencing & locking
+│   ├── core/             # Config and custom exceptions
+│   ├── engine/           # Facts, features, and rule evaluator
+│   └── integration/      # Interfaces and decision engine adapter
+├── night_watch/          # Member 1's Natural Language Compiler
+│   ├── rule_compiler.py  # Parses English text to JSON logic
+│   └── facts.py          # Compiler-specific fact definitions
+├── tests/                # Pytest suite (110+ tests)
+├── compiler.py           # Bridge between the ruleset and the compiler
+├── Night_Watch_Night_0.json # Official practice fixture
+├── test_night0.py        # Integration test script for Night 0
+├── requirements.txt      # Python dependencies
+└── pytest.ini            # Pytest configuration
 
 Some test and support files may be added as the project evolves. The structure above highlights the main application and integration modules.
 

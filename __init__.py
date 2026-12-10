@@ -1,2 +1,0 @@
-"""NIGHT WATCH backend components."""
-
